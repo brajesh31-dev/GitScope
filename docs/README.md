@@ -15,4 +15,4 @@ Start with the task you need to complete. This documentation groups related topi
 | Consume a release asset | [CDN](cdn.md) | Compare pinned content with tagged files |
 | Publish search metadata | [SEO](seo.md) | Verify canonical and sitemap, then submit for discovery |
 | Present the project | [Project report](project-report.md) and [viva](viva-questions.md) | Explain the inherited app and subsequent changes |
-| Understand the attribution | [Notice](../NOTICE.md) and [contribution report](../CONTRIBUTION_REPORT.md) | Trace documented source provenance |
+| Understand source provenance | [Contribution report](../CONTRIBUTION_REPORT.md) | Trace documented source provenance |
