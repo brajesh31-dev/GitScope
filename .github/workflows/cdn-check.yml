@@ -1,0 +1,38 @@
+name: CDN check
+run-name: CDN check ${{ inputs.tag || github.event.release.tag_name }}
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        type: string
+        required: true
+        description: Published semantic version to check
+permissions:
+  contents: read
+concurrency:
+  group: cdn-${{ inputs.tag || github.event.release.tag_name }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
+    steps:
+      - name: Validate tag
+        run: '[[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: refs/tags/${{ env.TAG }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - name: Compare CDN with tagged files
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if node scripts/check-public.mjs cdn "$TAG"; then exit 0; fi
+            sleep 15
+          done
+          exit 1
