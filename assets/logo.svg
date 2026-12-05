@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">GitScope</title>
+  <rect width="64" height="64" rx="14" fill="#172554"/>
+  <circle cx="28" cy="28" r="14" fill="none" stroke="#93c5fd" stroke-width="5"/>
+  <path d="m38 38 13 13M23 28h10m-5-5v10" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+</svg>
