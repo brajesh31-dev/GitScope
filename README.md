@@ -460,7 +460,14 @@ The project uses `/GitScope/` as its Pages base. The HTML expects the script and
 The status workflow runs at 09:00 and 21:00 IST, and can be dispatched manually. It updates the marked block only when actual values change. A workflow link records the SHA for the run it describes.
 
 <!-- status:start -->
-Status will populate after the first successful README status run.
+| Signal | Latest value |
+| --- | --- |
+| Stars / forks | 0 / 0 |
+| Markdown guides (root and docs/) | 34 |
+| CI, browser tests and live API | [success · fadb353](https://github.com/brajesh31-dev/GitScope/actions/runs/47511032653) |
+| Pages deployment | [success · fadb353](https://github.com/brajesh31-dev/GitScope/actions/runs/47511032779) |
+| Latest release | [v1.0.0](https://github.com/brajesh31-dev/GitScope/releases/tag/v1.0.0) |
+| CDN check for release tag | [success · fadb353](https://github.com/brajesh31-dev/GitScope/actions/runs/47511166236) |
 <!-- status:end -->
 
 ## Releases and versioning
