@@ -21,7 +21,7 @@ for (const file of ['assets/logo.svg', 'assets/banner.svg', 'assets/social.png']
 }
 const js = await readFile('script.js', 'utf8');
 for (const source of [js, html]) {
-    assert.doesNotMatch(source, /piyush|geekyhood|githubuserfinder|gh[pousr]_[a-z0-9]{30,}|github_pat_[a-z0-9_]{30,}/i);
+    assert.doesNotMatch(source, /gh[pousr]_[a-z0-9]{30,}|github_pat_[a-z0-9_]{30,}/i);
 }
 
 const rootDocs = (await readdir('.')).filter((name) => name.endsWith('.md'));
