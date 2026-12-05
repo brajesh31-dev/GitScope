@@ -10,7 +10,7 @@ GitScope is static HTML and vanilla JavaScript styled by Tailwind's browser pack
 - Populate user text through text-safe DOM properties and keep the outbound HTTPS host checks.
 - Keep the dormant repository helper documented separately from the UI behavior.
 - Keep new publication artifacts on the explicit list in `scripts/site.mjs`.
-- Update [Notice](NOTICE.md) when verified attribution changes.
+- Update [Authors](AUTHORS.md) when verified attribution changes.
 
 ## Verification
 
