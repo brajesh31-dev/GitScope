@@ -463,11 +463,11 @@ The status workflow runs at 09:00 and 21:00 IST, and can be dispatched manually.
 | Signal | Latest value |
 | --- | --- |
 | Stars / forks | 0 / 0 |
-| Markdown guides (root and docs/) | 34 |
-| CI, browser tests and live API | [success · fadb353](https://github.com/brajesh31-dev/GitScope/actions/runs/47511032653) |
-| Pages deployment | [success · fadb353](https://github.com/brajesh31-dev/GitScope/actions/runs/47511032779) |
-| Latest release | [v1.0.0](https://github.com/brajesh31-dev/GitScope/releases/tag/v1.0.0) |
-| CDN check for release tag | [success · fadb353](https://github.com/brajesh31-dev/GitScope/actions/runs/47511166236) |
+| Markdown guides (root and docs/) | 32 |
+| CI, browser tests and live API | [success · ba40420](https://github.com/brajesh31-dev/GitScope/actions/runs/47511551484) |
+| Pages deployment | [success · ba40420](https://github.com/brajesh31-dev/GitScope/actions/runs/47511551546) |
+| Latest release | [v1.0.1](https://github.com/brajesh31-dev/GitScope/releases/tag/v1.0.1) |
+| CDN check for release tag | [success · ba40420](https://github.com/brajesh31-dev/GitScope/actions/runs/47511723473) |
 <!-- status:end -->
 
 ## Releases and versioning
