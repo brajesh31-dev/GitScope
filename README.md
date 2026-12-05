@@ -195,7 +195,7 @@ See [Architecture and source guide](docs/architecture.md) for actual functions a
 | [scripts/check-public.mjs](scripts/check-public.mjs) | API, Pages or CDN health checks | Workflow logs |
 | [scripts/update-readme.mjs](scripts/update-readme.mjs) | Scheduled status refresh | README workflow and one marked block |
 | [docs/README.md](docs/README.md) | Technical guide index | Guide and anchor validation |
-| [NOTICE.md](NOTICE.md) | Original attribution and license scope | Preservation record |
+| [LICENSE](LICENSE) | MIT terms | Project license |
 
 ## Browser interface
 
@@ -502,10 +502,10 @@ PowerShell users can compare an artifact independently with `Get-FileHash -Algor
 Start from a clean checkout of the release commit. The release detail page and the workflow log give the tag and SHA. Check both before comparing artifacts:
 
 ```sh
-git rev-parse 'v1.0.0^{commit}'
-git diff --stat v1.0.0..main
+git rev-parse 'v1.0.1^{commit}'
+git diff --stat v1.0.1..main
 node scripts/check-public.mjs pages
-node scripts/check-public.mjs cdn v1.0.0
+node scripts/check-public.mjs cdn v1.0.1
 ```
 
 The Pages check compares the current public website to the checked-out files. The CDN check compares tagged asset paths to the same source. For a later release, use that release's tag and checkout. If Pages now serves a newer revision, run the Pages comparison from that revision instead.
@@ -524,7 +524,7 @@ When inspecting logs, compare the exact run's SHA. A bot commit that changes onl
 
 1. Download `SHA256SUMS` and the ZIP from the same release.
 2. Recompute SHA-256 for the ZIP and compare the two hexadecimal strings.
-3. Extract into an empty directory and confirm that it contains `index.html`, `script.js`, `LICENSE`, `NOTICE.md` and the deployed assets.
+3. Extract into an empty directory and confirm that it contains `index.html`, `script.js`, `LICENSE` and the deployed assets.
 4. Serve it with a local static server and submit a known handle once.
 5. Confirm the card and profile link behave the same as the hosted site.
 
@@ -534,9 +534,9 @@ The public GitHub-backed jsDelivr route uses `owner/repo@tag/path`. Keep the ful
 
 ```html
 <link rel="icon" type="image/svg+xml"
-      href="https://cdn.jsdelivr.net/gh/brajesh31-dev/GitScope@v1.0.0/assets/logo.svg">
+      href="https://cdn.jsdelivr.net/gh/brajesh31-dev/GitScope@v1.0.1/assets/logo.svg">
 <script defer
-        src="https://cdn.jsdelivr.net/gh/brajesh31-dev/GitScope@v1.0.0/script.js"></script>
+        src="https://cdn.jsdelivr.net/gh/brajesh31-dev/GitScope@v1.0.1/script.js"></script>
 ```
 
 The app script expects form and profile elements from the same revision. Load the compatible released markup and its Tailwind dependency. For a full working copy, prefer the site archive.
@@ -600,7 +600,6 @@ The originally supplied application consisted of HTML and JavaScript. The reposi
 
 - [Contribute](CONTRIBUTING.md) or read the [code of conduct](CODE_OF_CONDUCT.md).
 - Compare source hashes and original functionality in the [contribution report](CONTRIBUTION_REPORT.md).
-- Review original attribution in [Notice](NOTICE.md) and external license sources in [Third-party licenses](THIRD_PARTY_LICENSES.md).
 - GitScope is provided under the [MIT License](LICENSE).
 
 Made with 💛 by brajesh31-dev.
