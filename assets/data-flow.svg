@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="130" viewBox="0 0 790 130" role="img" aria-labelledby="title">
+  <title id="title">The search form triggers a profile API request, then JavaScript renders the profile card</title>
+  <rect width="790" height="130" rx="12" fill="#172554"/>
+  <g fill="#fff" font-family="system-ui,sans-serif" font-size="21" text-anchor="middle">
+    <text x="134" y="73">Browser form</text>
+    <text x="394" y="73">GitHub REST API</text>
+    <text x="652" y="73">Profile card</text>
+  </g>
+  <path d="m228 65 60 0-10-8m10 8-10 8m225-8 60 0-10-8m10 8-10 8" fill="none" stroke="#93c5fd" stroke-width="3"/>
+</svg>
