@@ -32,7 +32,7 @@ jobs:
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           sha=$(git rev-parse "refs/tags/$TAG^{commit}")
           git merge-base --is-ancestor "$sha" HEAD
-          for workflow in ci.yml deploy-pages.yml; do
+          for workflow in ci.yml codeql.yml deploy-pages.yml; do
             gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$sha&status=success" --jq '.total_count' | grep -Eq '^[1-9][0-9]*$'
           done
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
@@ -58,7 +58,15 @@ jobs:
             printf 'GitScope provides browser-based lookup of public GitHub profiles.\n\n'
             printf 'Commit: `%s`\n\n' "$(git rev-parse HEAD)"
             printf 'Live site: https://brajesh31-dev.github.io/GitScope/\n\n'
+            printf '## Changes\n\n'
+            printf -- '- Searches stay in the same page and support click or keyboard submit.\n'
+            printf -- '- The profile card handles absent fields, rate limits and network failures.\n'
+            printf -- '- Profile text and HTTPS destinations use separate rendering checks.\n'
+            printf -- '- GitScope adds browser tests, Pages delivery and documentation for the preserved static app.\n\n'
+            printf '## Install and verify\n\n'
             printf 'Download the site ZIP, verify it with SHA256SUMS, and serve the extracted files over HTTP.\n\n'
+            printf 'Pinned CDN distribution: \x60https://cdn.jsdelivr.net/gh/brajesh31-dev/GitScope@%s/script.js\x60 and \x60assets/logo.svg\x60.\n\n' "$TAG"
+            printf 'MIT license and original attribution are included in the archives.\n'
             printf 'See CHANGELOG.md and NOTICE.md for changes and license scope.\n'
           } > release-notes.md
           gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "GitScope $TAG" --notes-file release-notes.md
