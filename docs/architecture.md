@@ -94,6 +94,55 @@ An in-flight submission disables the Search button and checks that disabled stat
 
 `rel="noopener noreferrer"` accompanies the profile link's `target="_blank"`. The avatar uses a no-referrer policy. The project uses the logged-in account's public page only if its target matches the expected GitHub host.
 
+## Static asset delivery and browser rendering
+
+The server begins by returning `index.html` when the visitor opens the project root. The browser parses the head, requests the favicon and initializes the Tailwind runtime. It builds the main landmark and the form before evaluating the bottom-of-body application script.
+
+| Stage | Observation | Diagnostic |
+| --- | --- | --- |
+| Load document | Head metadata and main form appear in the DOM | Compare the served HTML to source |
+| Load Tailwind | Utility classes take effect | Inspect the runtime request and SRI |
+| Load JavaScript | The form submits without navigation | Check the relative `script.js` request and Console |
+| Resolve profile request | HTTP response becomes JSON or a classified failure | Inspect GitHub request status |
+| Update the DOM | Card markup and literal text appear | Check the expected field slot and other nodes |
+| Resolve avatar request | Image loads when the HTTPS host is permitted | Inspect avatar response or browser blocking |
+
+The DOM template is assembled only when a valid lookup returns successfully. Tailwind's browser runtime needs to recognize the card classes inserted after the document loads. If those classes are absent from the browser's computed styles, diagnose the external runtime before restructuring card elements.
+
+## Component ownership by state
+
+```mermaid
+flowchart TD
+    A[Document shell] --> B[Main landmark]
+    B --> C[Header]
+    B --> D[Form]
+    B --> E[Live status]
+    B --> F[Card]
+    B --> G[Footer]
+    D --> H[Username input]
+    D --> I[Submit control]
+    F --> J[Search status or profile]
+    J --> K[Avatar and name]
+    J --> L[Bio and details]
+    J --> M[Counters and link]
+```
+
+| State | Form control | Status region | Card |
+| --- | --- | --- | --- |
+| Initial | Enabled | Empty | Empty shell |
+| Validation error | Enabled, input focused | Format or required prompt | Same validation text |
+| In flight | Search disabled | Loading announcement | Loading message and busy state |
+| Success | Re-enabled | Profile loaded for handle | Avatar, fields, counts and link |
+| Failure | Re-enabled | Error announcement | Visible error message |
+
+The search button becomes usable again through `finally`. A visitor can change the field while an earlier request is pending but cannot submit it until the prior request completes. The visible card therefore corresponds to the name captured on submission, even if the field has since changed.
+
+## Work through a source change
+
+Suppose a missing location should appear in a form of words different from “N/A.” Locate the `fields` object in `decorateProfileData`, change only the fallback and add or update a fixture with `location: null`. Check the output in a narrow viewport and update the rendering contract. Inspect actual output before rewording the user guide.
+
+Suppose a deployment path changes. Inspect which URLs are document-relative and which URL values are intended for crawlers. Update canonical, sitemap, social metadata and validation constants together. Serve the artifact under the new base path and verify JS and logo requests in the Network panel. Requests to GitHub's API should keep using the fixed origin.
+
 ## Change boundaries
 
 If a card selector changes, update its matching template slot and browser assertion together. Keep the payload-to-text boundary intact. If a URL host changes, inspect a genuine response and add a deliberate host rule with a corresponding test.
