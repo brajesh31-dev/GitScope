@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-white">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GitScope | GitHub User Finder and Profile Explorer</title>
+  <meta name="description" content="Look up a public GitHub profile by username and see its bio, public repository count, followers and following in GitScope." />
+  <meta name="author" content="Brajesh Kumar" />
+  <link rel="canonical" href="https://brajesh31-dev.github.io/GitScope/" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GitScope | GitHub Profile Explorer" />
+  <meta property="og:description" content="Find and open a public GitHub profile by username." />
+  <meta property="og:url" content="https://brajesh31-dev.github.io/GitScope/" />
+  <meta property="og:image" content="https://brajesh31-dev.github.io/GitScope/assets/social.png" />
+  <meta property="og:image:alt" content="GitScope, GitHub profile explorer" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GitScope | GitHub Profile Explorer" />
+  <meta name="twitter:description" content="Find and open a public GitHub profile by username." />
+  <meta name="twitter:image" content="https://brajesh31-dev.github.io/GitScope/assets/social.png" />
+  <meta name="twitter:image:alt" content="GitScope, GitHub profile explorer" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {"@type":"Person","@id":"https://brajesh31.com/#person","name":"Brajesh Kumar","alternateName":["brajesh31","brajesh31-dev"],"url":"https://brajesh31.com","sameAs":["https://github.com/brajesh31-dev","https://www.linkedin.com/in/brajesh31/","https://www.instagram.com/_brajesh31/","https://x.com/lord_Brajesh"]},
+      {"@type":"WebSite","name":"GitScope","url":"https://brajesh31-dev.github.io/GitScope/","maintainer":{"@id":"https://brajesh31.com/#person"}},
+      {"@type":"SoftwareApplication","name":"GitScope","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","url":"https://brajesh31-dev.github.io/GitScope/","maintainer":{"@id":"https://brajesh31.com/#person"}}
+    ]
+  }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5" integrity="sha384-7t++RelBZUKYuVklRj4VH35EUtPrDekGESbbngrE48HnxerJNvab7Fb1W+QhFvNa" crossorigin="anonymous"></script>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <main class="w-full max-w-xl space-y-8">
+      <!-- Header -->
+      <div class="text-center">
+        <h1 class="text-3xl font-bold tracking-tight">GitScope</h1>
+        <p class="text-gray-600 dark:text-gray-400">Search GitHub profiles by username</p>
+      </div>
+
+      <!-- Search Form -->
+      <form class="flex flex-col sm:flex-row items-center gap-4">
+        <input
+          type="text"
+          aria-label="GitHub username" spellcheck="false" autocapitalize="none"
+          placeholder="Enter GitHub username"
+          class="usernameinp w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+        />
+        <button
+          type="submit"
+          class="search px-6 py-3 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition font-semibold shadow-md"
+        >
+          Search
+        </button>
+      </form>
+
+      <p class="sr-only" role="status" id="status"></p>
+      <!-- User profile -->
+      <div class=" card bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 space-y-4">
+
+      </div>
+
+            <!-- Footer -->
+        <footer class="text-center text-sm text-gray-600 dark:text-gray-400 mb-0 py-4 border-t border-gray-200 dark:border-gray-700">
+            GitScope © 2026 · Maintained by Brajesh Kumar<br />
+            Made with 💛 by <a class="underline" href="https://github.com/brajesh31-dev">brajesh31-dev</a> · <a class="underline" href="https://brajesh31.com">Portfolio</a> · <a class="underline" href="https://www.linkedin.com/in/brajesh31/">LinkedIn</a> · <a class="underline" href="https://github.com/brajesh31-dev/GitScope/blob/main/LICENSE">MIT</a>
+        </footer>
+    </main>
+
+
+
+    <script src="script.js"></script>
+  </body>
+</html>
