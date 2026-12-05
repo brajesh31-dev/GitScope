@@ -331,6 +331,49 @@ Each valid submission has one public profile request plus the avatar request whe
 
 For changes in HTTP behavior, keep API requests bounded and avoid retry loops that can amplify limit failures. Use [Testing](docs/testing.md) to compare checks.
 
+### Inspect a request in DevTools
+
+Open the browser’s **Network** panel before submitting an account. Select the API request and inspect these details:
+
+1. **Request URL** should be on `api.github.com` under `/users/`.
+2. **Request method** should be GET.
+3. **Status** determines whether the handler proceeds to JSON.
+4. **Response body** contains the public fields rendered by GitScope.
+5. **Initiator** traces the request to `script.js`.
+6. **Response headers** may include GitHub's rate-limit counters.
+7. The profile image appears as a separate request to GitHub's avatar host.
+
+To inspect one direct public response:
+
+```sh
+curl -i -H 'Accept: application/vnd.github+json' https://api.github.com/users/octocat
+```
+
+Treat this as a one-off integration check. The browser suite uses fixtures for repeated behavior checks.
+
+### Debug by layer
+
+| Browser observation | Runtime layer | What to inspect next |
+| --- | --- | --- |
+| Form controls render with browser defaults | Tailwind delivery | CDN status, blocked third-party scripts and integrity match |
+| Invalid input sends no request | Submit guard | Username shape and whitespace trimming |
+| Successful API response but no profile | JSON/rendering | Console, account login and fixture field values |
+| Profile text appears but avatar is missing | External image | Avatar URL host and resource status |
+| Card links to a repository API resource | DOM binding | Confirm the link derives from `html_url` |
+| Page reloads on submit | Event handling | Confirm the form's submit listener called `preventDefault()` |
+
+### Compare development and production
+
+| Environment | Where files come from | What to verify |
+| --- | --- | --- |
+| Local development | Current checkout | Form behavior, external requests and DOM |
+| CI browser test | Checkout plus mocked GitHub response | Repeatable UI behavior and diagnostics |
+| Pages site | Allowed files from a deployed commit | Correct project-relative paths and live account lookup |
+| GitHub release | Exact source tag | Archives, checksums and application version |
+| jsDelivr | Immutable tagged file paths | Content type and byte-for-byte equality |
+
+A local source edit becomes available on Pages when the deployment workflow successfully publishes it. A GitHub tag becomes a suitable CDN pin after the release path resolves and its bytes agree with the checkout.
+
 ## Security and privacy
 
 - The browser sends an unauthenticated request for a public account.
@@ -446,6 +489,37 @@ sha256sum -c SHA256SUMS
 PowerShell users can compare an artifact independently with `Get-FileHash -Algorithm SHA256`. Keep the checksum file next to the archive it describes.
 
 [Release list](https://github.com/brajesh31-dev/GitScope/releases) · [Changelog](CHANGELOG.md) · [Release gates](docs/deployment.md#release-gates)
+
+### Audit a published revision
+
+Start from a clean checkout of the release commit. The release detail page and the workflow log give the tag and SHA. Check both before comparing artifacts:
+
+```sh
+git rev-parse 'v1.0.0^{commit}'
+git diff --stat v1.0.0..main
+node scripts/check-public.mjs pages
+node scripts/check-public.mjs cdn v1.0.0
+```
+
+The Pages check compares the current public website to the checked-out files. The CDN check compares tagged asset paths to the same source. For a later release, use that release's tag and checkout. If Pages now serves a newer revision, run the Pages comparison from that revision instead.
+
+| Verification question | Evidence |
+| --- | --- |
+| Did the candidate source pass tests? | CI run head SHA and success |
+| Did the same source deploy? | Deploy Pages run with a successful byte verification job |
+| Did archives come from the tag? | Release workflow checkout SHA and archive checksums |
+| Is the CDN returning the tagged assets? | CDN verification run title and GET byte checks |
+| Did maintainer status refresh after publication? | README workflow and links in the status snapshot |
+
+When inspecting logs, compare the exact run's SHA. A bot commit that changes only README status may appear after the release commit. It leaves the website source and the published tag unchanged.
+
+### Verify a downloaded website ZIP
+
+1. Download `SHA256SUMS` and the ZIP from the same release.
+2. Recompute SHA-256 for the ZIP and compare the two hexadecimal strings.
+3. Extract into an empty directory and confirm that it contains `index.html`, `script.js`, `LICENSE`, `NOTICE.md` and the deployed assets.
+4. Serve it with a local static server and submit a known handle once.
+5. Confirm the card and profile link behave the same as the hosted site.
 
 ## CDN usage
 
