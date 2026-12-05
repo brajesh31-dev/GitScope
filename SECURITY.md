@@ -43,4 +43,4 @@ Run `npm audit` against the locked tooling dependencies. Review direct and trans
 4. Compare published assets with the source or release commit.
 5. Inspect the GitHub Security tab for the repository's available scanning results.
 
-See [Privacy](PRIVACY.md), [Third-party licenses](THIRD_PARTY_LICENSES.md) and [Deployment](docs/deployment.md).
+See [Privacy](PRIVACY.md) and [Deployment](docs/deployment.md).
