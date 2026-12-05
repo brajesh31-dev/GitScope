@@ -11,12 +11,12 @@ GitScope keeps its runtime asset references relative on the hosted site. jsDeliv
 | `assets/banner.svg` | SVG | Project artwork |
 | `assets/social.png` | PNG | Social preview compatible with PNG consumers |
 
-Version-pinned examples for `v1.0.0`:
+Version-pinned examples for `v1.0.1`:
 
 ```html
 <link rel="icon" type="image/svg+xml"
-      href="https://cdn.jsdelivr.net/gh/brajesh31-dev/GitScope@v1.0.0/assets/logo.svg">
-<script src="https://cdn.jsdelivr.net/gh/brajesh31-dev/GitScope@v1.0.0/script.js" defer></script>
+      href="https://cdn.jsdelivr.net/gh/brajesh31-dev/GitScope@v1.0.1/assets/logo.svg">
+<script src="https://cdn.jsdelivr.net/gh/brajesh31-dev/GitScope@v1.0.1/script.js" defer></script>
 ```
 
 The script expects the GitScope form, status and profile card DOM from the matching release. Use the site ZIP to preserve this contract. The browser package supplying Tailwind styles is loaded from a distinct npm CDN path pinned in the HTML. GitScope has no standalone CSS file to distribute from a GitHub release.
@@ -35,7 +35,7 @@ flowchart LR
 Check out the released source and run:
 
 ```sh
-node scripts/check-public.mjs cdn v1.0.0
+node scripts/check-public.mjs cdn v1.0.1
 ```
 
 The script compares content type and exact response bytes for the four listed paths. Check the workflow log for the tag used. A newly published tag can take time to resolve across caches.
