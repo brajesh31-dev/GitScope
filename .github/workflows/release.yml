@@ -1,0 +1,64 @@
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        required: true
+        type: string
+        description: Existing semantic version tag to publish
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: release-${{ inputs.tag }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    env:
+      TAG: ${{ inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - name: Verify tag, branch, gates and release status
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          sha=$(git rev-parse "refs/tags/$TAG^{commit}")
+          git merge-base --is-ancestor "$sha" HEAD
+          for workflow in ci.yml deploy-pages.yml; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$sha&status=success" --jq '.total_count' | grep -Eq '^[1-9][0-9]*$'
+          done
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Version already published"
+            exit 1
+          fi
+          git switch --detach "$sha"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - name: Verify live site and package
+        run: |
+          node scripts/check-public.mjs pages
+          npm run build
+          mkdir dist
+          git archive --prefix="GitScope-$TAG/" --format=zip --output="dist/GitScope-$TAG-source.zip" HEAD
+          git archive --prefix="GitScope-$TAG/" --format=tar.gz --output="dist/GitScope-$TAG-source.tar.gz" HEAD
+          (cd _pages && zip -q -r "../dist/GitScope-$TAG-site.zip" .)
+          (cd dist && sha256sum ./*.zip ./*.tar.gz > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Publish verified tag
+        run: |
+          {
+            printf 'GitScope provides browser-based lookup of public GitHub profiles.\n\n'
+            printf 'Commit: `%s`\n\n' "$(git rev-parse HEAD)"
+            printf 'Live site: https://brajesh31-dev.github.io/GitScope/\n\n'
+            printf 'Download the site ZIP, verify it with SHA256SUMS, and serve the extracted files over HTTP.\n\n'
+            printf 'See CHANGELOG.md and NOTICE.md for changes and license scope.\n'
+          } > release-notes.md
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "GitScope $TAG" --notes-file release-notes.md
