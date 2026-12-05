@@ -12,7 +12,7 @@ Brajesh Kumar maintains GitScope under the active GitHub username `brajesh31-dev
 | X | [lord_Brajesh](https://x.com/lord_Brajesh) |
 | Professional contact | [Public portfolio email](mailto:brajesh31.dev@gmail.com) |
 
-Social links identify the maintainer and come from the public profile repository. The contact email appears on the portfolio. Use [Support](SUPPORT.md) for routine bugs and [Security](SECURITY.md) for sensitive reports. This page concerns maintenance of GitScope. For original credit and licensing see [Notice](NOTICE.md).
+Social links identify the maintainer and come from the public profile repository. The contact email appears on the portfolio. Use [Support](SUPPORT.md) for routine bugs and [Security](SECURITY.md) for sensitive reports. This page concerns maintenance of GitScope.
 
 ## Maintenance responsibilities
 
