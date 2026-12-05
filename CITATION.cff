@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Cite the release you used and its commit identifier when applicable."
+title: GitScope
+type: software
+authors:
+  - family-names: Kumar
+    given-names: Brajesh
+repository-code: https://github.com/brajesh31-dev/GitScope
+url: https://brajesh31-dev.github.io/GitScope/
+license: MIT
+abstract: A browser-based lookup tool for public GitHub user profiles.
