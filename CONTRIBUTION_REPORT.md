@@ -9,7 +9,7 @@ The supplied project contained two files and had no local Git directory. The tar
 | `index.html` | `BF1712A916B5699FBDDE69D043EEDA9711CA0E22F468F1B94A0DBAB3D112221D` |
 | `script.js` | `BC5986C97313E0DC47693B2DC0ACE5DC5A8B237E423B9665E685CB83C6E12E3B` |
 
-The exact files and baseline screenshots are backed up locally outside the repository. The original title and footer credit are documented in [Notice](NOTICE.md). Brajesh Kumar confirmed project ownership and MIT publication authorization.
+The exact files and baseline screenshots are backed up locally outside the repository. Brajesh Kumar confirmed project ownership and MIT publication authorization.
 
 ## Inherited and added work
 
