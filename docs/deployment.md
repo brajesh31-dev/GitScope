@@ -52,10 +52,10 @@ flowchart TD
 ```
 
 1. Write a changelog entry for the release.
-2. Verify CI and Pages passed for the exact candidate commit.
+2. Verify CI, CodeQL and Pages passed for the exact candidate commit.
 3. Create and push the semantic tag. Use MAJOR for incompatible public behavior changes, MINOR for backward-compatible feature additions and PATCH for backward-compatible corrections.
 4. Dispatch **Release** on `main` with the exact tag.
-5. Confirm the workflow verified tag membership in `main`, checked both workflow gates and packaged the tagged source.
+5. Confirm the workflow verified tag membership in `main`, checked all workflow gates and packaged the tagged source.
 6. Verify `SHA256SUMS` against the source ZIP, source TAR.GZ and website ZIP.
 7. Dispatch **CDN check** against the tag. A release created with Actions' built-in token does not automatically trigger a new workflow.
 8. Compare the published release tag SHA with `git rev-parse '<tag>^{commit}'` and retain the run URLs.
@@ -74,6 +74,31 @@ The package step uploads a verified source archive in each format and a deployme
 | [Update README](../.github/workflows/readme-update.yml) | Twice daily and manual | Contents write, Actions read | Genuine latest status block |
 
 The README runs at `03:30 UTC` and `15:30 UTC`, corresponding to 09:00 and 21:00 IST. It updates one marked block only if values differ. Automation commits from the built-in token avoid recursive push-trigger runs. A status-only commit may follow the tested source revision, so compare the file tree and recorded source SHA when interpreting status.
+
+## Interpret status and attest artifacts
+
+The workflow list alone cannot identify which revision is served. Start with the commit given by the workflow run or supplied tag. Verify deployment and release using distinct checks:
+
+| Check | Starting point | Evidence to retain |
+| --- | --- | --- |
+| CI | Candidate `main` commit | Successful CI run and its head SHA |
+| Deploy | Same source | Pages environment URL, verify job and HTTP comparison |
+| Tag | Candidate commit | Git tag peeled to a commit SHA |
+| Release | Tag and workflow | Release link, check gate output, archive names and checksums |
+| CDN | Public tag | Four successful exact byte comparisons |
+| README | Latest API status | Bot workflow and snapshot links |
+
+A README-only status update can move `main` after the release. The publication and CDN evidence still refer to the released source commit. To compare the revisions, inspect `git diff --stat v1.0.0..main` and classify the changes.
+
+### Recover a rejected release job
+
+1. Inspect the tag with `git rev-parse 'v1.0.0^{commit}'`.
+2. Find CI, CodeQL and Pages runs for that SHA. Verify they finished successfully.
+3. Check the public site is serving that same source using the Pages byte probe.
+4. Verify the release version was not already published.
+5. Rerun the workflow only when the missing condition is corrected.
+
+Use the release workflow on an existing tag reachable from `main`. A later source change should not be applied by moving the tag. Use a fresh pre-publication candidate or a patch after publication.
 
 ## Recovery
 
