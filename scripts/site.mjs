@@ -4,11 +4,11 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const files = ['index.html', 'script.js', 'robots.txt', 'sitemap.xml', 'humans.txt',
-    'assets/logo.svg', 'assets/social.png', 'LICENSE', 'NOTICE.md'];
+    'assets/logo.svg', 'assets/social.png', 'LICENSE'];
 const contentTypes = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
     '.svg': 'image/svg+xml', '.png': 'image/png', '.xml': 'application/xml',
-    '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8'
+    '.txt': 'text/plain; charset=utf-8'
 };
 
 export function siteServer(directory = '.') {
