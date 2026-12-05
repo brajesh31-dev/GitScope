@@ -32,7 +32,7 @@ const stripCode = (text) => text.replace(/^```[^\n]*\n[\s\S]*?^```\s*$/gm, '');
 for (const file of markdown) docsByPath.set(resolve(file), stripCode(await readFile(file, 'utf8')));
 
 function slug(heading) {
-    return heading.toLowerCase().trim().replace(/<[^>]+>|[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+    return heading.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
 }
 for (const [file, contents] of docsByPath) {
     for (const [, raw] of contents.matchAll(/\]\(([^)\s]+)\)/g)) {
