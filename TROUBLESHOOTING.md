@@ -32,7 +32,7 @@ Useful commands:
 ```sh
 node scripts/check-public.mjs api
 node scripts/check-public.mjs pages
-node scripts/check-public.mjs cdn v1.0.0
+node scripts/check-public.mjs cdn v1.0.1
 git status --short --branch
 ```
 
