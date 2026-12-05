@@ -88,11 +88,11 @@ The workflow list alone cannot identify which revision is served. Start with the
 | CDN | Public tag | Four successful exact byte comparisons |
 | README | Latest API status | Bot workflow and snapshot links |
 
-A README-only status update can move `main` after the release. The publication and CDN evidence still refer to the released source commit. To compare the revisions, inspect `git diff --stat v1.0.0..main` and classify the changes.
+A README-only status update can move `main` after the release. The publication and CDN evidence still refer to the released source commit. To compare the revisions, inspect `git diff --stat v1.0.1..main` and classify the changes.
 
 ### Recover a rejected release job
 
-1. Inspect the tag with `git rev-parse 'v1.0.0^{commit}'`.
+1. Inspect the tag with `git rev-parse 'v1.0.1^{commit}'`.
 2. Find CI, CodeQL and Pages runs for that SHA. Verify they finished successfully.
 3. Check the public site is serving that same source using the Pages byte probe.
 4. Verify the release version was not already published.
