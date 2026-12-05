@@ -1,0 +1,5 @@
+GitScope
+Maintainer: Brajesh Kumar (brajesh31-dev; previous alias brajesh31)
+GitHub: https://github.com/brajesh31-dev
+Portfolio: https://brajesh31.com/
+Stack: HTML, Tailwind CSS browser runtime, vanilla JavaScript
