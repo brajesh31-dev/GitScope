@@ -78,6 +78,38 @@ The counts in this example illustrate zero handling. Inspect a live response for
 
 Unauthenticated requests generally have a primary ceiling of 60 per hour per originating IP under GitHub's public API policy. Shared egress can affect several users. A separate secondary limit can also apply. Browser-visible response headers depend on CORS. If GitHub exposes the values, `x-ratelimit-remaining` denotes the current primary allocation and `x-ratelimit-reset` is an epoch timestamp. Honor any `retry-after` value. GitScope makes no automatic retries. [GitHub REST API limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
 
+## Inspect a request and its headers
+
+Open the browser Network panel and submit `octocat` once. Filter the requests by `api.github.com`. The profile request and the avatar request should remain distinguishable by host and resource type.
+
+| What you inspect | Interpretation |
+| --- | --- |
+| GET with `/users/octocat` | The expected public lookup |
+| `200` with valid JSON | Candidate for rendering |
+| `404` | The requested handle did not resolve in the public API |
+| `403` and remaining zero | A primary allocation was exhausted |
+| `429` | The client is currently rate limited |
+| Response missing browser-readable rate headers | Browser CORS exposure or intermediary behavior |
+| `html_url` versus `url` | Visitor web page versus REST resource |
+
+GitHub can reject a request before any usable response body is received. GitScope classifies the HTTP status before reading successful JSON. It does not echo a GitHub error body into the document.
+
+If the browser receives a JSON document with a login and missing optional fields, the app fills the fields independently. This preserves the portions of a valid profile that are available.
+
+## Distinguish account and repository operations
+
+The account request retrieves a single profile document. The repository helper targets a collection. GitHub collection endpoints can include pagination headers even though the current interface never traverses them.
+
+| Question | Source |
+| --- | --- |
+| How many public repositories does this account show? | `public_repos` in the profile JSON |
+| Which public repos were recently updated? | The repository endpoint with `sort=updated`, outside active UI |
+| Where can the visitor browse repositories? | The GitHub profile link in the card |
+| Which profile field should link to the website? | `html_url` |
+| Why are a count and a returned list different? | A list may be paginated and represents a separate request |
+
+For a future repository-list change, check the existing helper, revisit GitHub pagination, bound the number of requests and define loading/error behavior before wiring the collection into the interface.
+
 ## Authentication and data handling
 
 The site runs unauthenticated. There is no account session to establish before visiting the form. The browser contacts GitHub directly and any submitted account lookup is visible to GitHub. A personal access token cannot be kept private in deployed JavaScript. The GitHub Actions token is reserved for workflow API calls and Git operations. See [privacy](../PRIVACY.md) and [security](../SECURITY.md).
