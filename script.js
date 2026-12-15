@@ -4,18 +4,32 @@ const card = document.querySelector(".card");
 const statusRegion = document.querySelector("#status");
 const usernamePattern = /^[a-z\d]+(?:-[a-z\d]+)*$/i;
 
+const lookupTimeoutMs = 10_000;
+
 async function getGitHubData(path) {
-    const response = await fetch(new URL(path, "https://api.github.com"), {
-        headers: { Accept: "application/vnd.github+json" }
-    });
-    if (response.status === 404) throw new Error("GitHub user not found.");
-    if (response.status === 429 || (response.status === 403 &&
-        (response.headers.get("x-ratelimit-remaining") === "0" ||
-         response.headers.has("retry-after")))) {
-        throw new Error("GitHub request limit reached. Please try again later.");
+    const request = new AbortController();
+    const timer = setTimeout(() => request.abort(), lookupTimeoutMs);
+    try {
+        const response = await fetch(new URL(path, "https://api.github.com"), {
+            headers: { Accept: "application/vnd.github+json" },
+            signal: request.signal
+        });
+        if (response.status === 404) throw new Error("GitHub user not found.");
+        if (response.status === 429 || (response.status === 403 &&
+            (response.headers.get("x-ratelimit-remaining") === "0" ||
+             response.headers.has("retry-after")))) {
+            throw new Error("GitHub request limit reached. Please try again later.");
+        }
+        if (!response.ok) throw new Error("GitHub could not complete the request.");
+        return await response.json();
+    } catch (error) {
+        if (request.signal.aborted) {
+            throw new Error("GitHub took too long to respond. Please try again.");
+        }
+        throw error;
+    } finally {
+        clearTimeout(timer);
     }
-    if (!response.ok) throw new Error("GitHub could not complete the request.");
-    return response.json();
 }
 
 function getProfileData(username) {
