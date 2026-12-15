@@ -16,3 +16,5 @@ Start with the task you need to complete. This documentation groups related topi
 | Publish search metadata | [SEO](seo.md) | Verify canonical and sitemap, then submit for discovery |
 | Present the project | [Project report](project-report.md) and [viva](viva-questions.md) | Explain the inherited app and subsequent changes |
 | Understand source provenance | [Contribution report](../CONTRIBUTION_REPORT.md) | Trace documented source provenance |
+
+- [Workflow maintenance](workflow-maintenance.md): pinned Actions, test evidence, and distinguishing Pages from release publication.
