@@ -120,4 +120,44 @@ if (baseline) {
         assert.equal(await page.getByText('<b>literal</b>', { exact: true }).count(), 1);
         assert.equal(await page.getByText('0', { exact: true }).count(), 1);
     });
+
+    test('a slow lookup times out and allows a fresh search', async (t) => {
+        const page = await openPage(t);
+        await page.clock.install();
+        let requests = 0;
+        let allowLateReply;
+        const delayed = new Promise(resolve => { allowLateReply = resolve; });
+        t.after(allowLateReply);
+        await page.route('https://api.github.com/users/slow-fixture', async (route) => {
+            requests++;
+            await delayed;
+            await route.fulfill({ json: { ...profile, name: 'Late response' } }).catch(() => {});
+        });
+        await page.route('https://api.github.com/users/octocat', route => {
+            requests++;
+            return route.fulfill({ json: profile });
+        });
+
+        const input = page.getByRole('textbox', { name: 'GitHub username' });
+        const search = page.getByRole('button', { name: 'Search' });
+        const started = page.waitForRequest('https://api.github.com/users/slow-fixture');
+        await input.fill('slow-fixture');
+        await input.press('Enter');
+        await started;
+        await page.locator('.card[aria-busy="true"]').waitFor();
+        assert.equal(await search.isDisabled(), true);
+
+        await page.clock.fastForward(10_001);
+        await page.locator('.card').getByText('GitHub took too long to respond. Please try again.', { exact: true }).waitFor();
+        assert.equal(await search.isEnabled(), true);
+        assert.equal(await page.locator('.card').getAttribute('aria-busy'), null);
+
+        await input.fill('octocat');
+        await input.press('Enter');
+        await page.getByRole('heading', { name: 'The Octocat' }).waitFor();
+        allowLateReply();
+        assert.equal(await page.getByText('Late response', { exact: true }).count(), 0);
+        assert.equal(requests, 2);
+    });
+
 }
