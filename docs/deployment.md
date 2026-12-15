@@ -112,3 +112,5 @@ Use the release workflow on an existing tag reachable from `main`. A later sourc
 | CDN returns stale bytes | Compare ref, path and asset content | Verify tag and retry propagation, keeping public tags immutable |
 
 [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [CDN](cdn.md)
+
+When changing a pinned action, use the [workflow maintenance checks](workflow-maintenance.md) and reverify only the gates that changed.
