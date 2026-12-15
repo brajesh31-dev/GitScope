@@ -464,9 +464,9 @@ The status workflow runs at 09:00 and 21:00 IST, and can be dispatched manually.
 | Signal | Latest value |
 | --- | --- |
 | Stars / forks | 0 / 0 |
-| Markdown guides (root and docs/) | 32 |
-| CI, browser tests and live API | [success · ba40420](https://github.com/brajesh31-dev/GitScope/actions/runs/47511551484) |
-| Pages deployment | [success · ba40420](https://github.com/brajesh31-dev/GitScope/actions/runs/47511551546) |
+| Markdown guides (root and docs/) | 33 |
+| CI, browser tests and live API | [success · 37e0c0c](https://github.com/brajesh31-dev/GitScope/actions/runs/49502445816) |
+| Pages deployment | [success · 37e0c0c](https://github.com/brajesh31-dev/GitScope/actions/runs/49502445764) |
 | Latest release | [v1.0.1](https://github.com/brajesh31-dev/GitScope/releases/tag/v1.0.1) |
 | CDN check for release tag | [success · ba40420](https://github.com/brajesh31-dev/GitScope/actions/runs/47511723473) |
 <!-- status:end -->
