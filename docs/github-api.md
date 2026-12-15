@@ -27,7 +27,7 @@ The card shows the public-repository count from the profile endpoint. A reposito
 5. Send a GET with `Accept: application/vnd.github+json`.
 6. Inspect status before attempting JSON parsing.
 7. Require a string login and render the profile.
-8. Clear busy state and enable the button in `finally`.
+8. Cancel a stalled request after 10 seconds, including an incomplete response body. In every outcome the form clears its busy state and enables Search again.
 
 ```mermaid
 flowchart TD
@@ -72,11 +72,12 @@ The counts in this example illustrate zero handling. Inspect a live response for
 | 404 | “GitHub user not found.” | Inspect requested handle and HTTP status |
 | 429 | Request limit message | Inspect response and rate-limit headers if available |
 | 403 with remaining 0 or Retry-After | Request limit message | Check the reset or retry header |
+| Request still incomplete after 10 seconds | Timeout message; Search becomes available again | This is distinct from an HTTP limit response; no automatic retry |
 | Other non-success HTTP status | Generic GitHub error | Inspect the status in DevTools |
 | Failed fetch or malformed JSON | Connection and retry prompt | Compare direct API access and network conditions |
 | Successful JSON without login | Incomplete profile message | Check response shape and proxy interference |
 
-Unauthenticated requests generally have a primary ceiling of 60 per hour per originating IP under GitHub's public API policy. Shared egress can affect several users. A separate secondary limit can also apply. Browser-visible response headers depend on CORS. If GitHub exposes the values, `x-ratelimit-remaining` denotes the current primary allocation and `x-ratelimit-reset` is an epoch timestamp. Honor any `retry-after` value. GitScope makes no automatic retries. [GitHub REST API limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
+Unauthenticated requests generally have a primary ceiling of 60 per hour per originating IP under GitHub's public API policy. Shared egress can affect several users. A separate secondary limit can also apply. Browser-visible response headers depend on CORS. If GitHub exposes the values, `x-ratelimit-remaining` denotes the current primary allocation and `x-ratelimit-reset` is an epoch timestamp. Honor any `retry-after` value. GitScope makes no automatic retries. When a limit message appears, wait for GitHub's reset or retry window rather than submitting repeatedly. A timeout instead means the browser did not finish reading a response before the local deadline; retry once after checking your connection. If GitHub supplies neither status nor exposed headers, do not infer your quota from that timeout. [GitHub REST API limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
 
 ## Inspect a request and its headers
 
