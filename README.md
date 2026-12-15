@@ -9,7 +9,7 @@
 
 GitScope is a browser-based GitHub user finder and public profile explorer. Enter an account handle to view its avatar, display name, bio, location, company and public counts. Open the account on GitHub for the rest of its profile.
 
-**[Open GitScope](https://brajesh31-dev.github.io/GitScope/)** · **[Read the user guide](docs/user-guide.md)** · **[Browse the technical guides](docs/README.md)**
+**[🔎 Open GitScope](https://brajesh31-dev.github.io/GitScope/)** · **[📖 Read the user guide](docs/user-guide.md)** · **[Browse the technical guides](docs/README.md)** · **[🛠 Rate-limit and timeout guide](docs/github-api.md#errors-and-rate-limits)**
 
 ## Contents
 
@@ -218,7 +218,7 @@ Tailwind utilities live alongside the HTML elements they style. The runtime buil
 
 ### Events and loading
 
-The form fires a native `submit` event for both keyboard and mouse input. The handler prevents navigation, validates the name and sets the card's busy state. The button is reset when the request settles. This keeps the user on the same page and avoids concurrent duplicate searches.
+The form fires a native `submit` event for both keyboard and mouse input. The handler prevents navigation, validates the name and sets the card's busy state. Search is enabled again when the request settles or reaches the 10-second response deadline. This keeps the user on the same page and avoids concurrent duplicate searches.
 
 ```mermaid
 stateDiagram-v2
@@ -275,6 +275,7 @@ This example uses representative public fields and synthetic values:
 | 404 | GitHub user not found |
 | 429 or identified rate-limit 403 | Request-limit message |
 | Other HTTP failure | GitHub could not complete the request |
+| Request exceeds 10 seconds | Timeout message and Search restored; no automatic retry |
 | Network or JSON failure | Connection and retry prompt |
 | Missing response login | Incomplete profile message |
 
